@@ -1,0 +1,238 @@
+{
+  "dataset": {
+    "source": "NREL PVDAQ system 10, NREL CIS-1, Golden CO, calendar year 2013",
+    "url": "https://data.openei.org/submissions/4568",
+    "resolution": "15-minute means of the public 1-minute files",
+    "rows_clean": 34620,
+    "rows_supervised": 34546,
+    "start": "2013-01-01 00:00:00",
+    "end": "2013-12-31 23:45:00",
+    "column_mapping": {
+      "timestamp": "measured_on",
+      "power_generation": "ac_power__423",
+      "irradiance": "poa_irradiance__421",
+      "ambient_temperature": "ambient_temp__428",
+      "module_temperature": "module_temp_1__429",
+      "dc_voltage": "dc_pos_voltage__424",
+      "dc_current": "dc_pos_current__425",
+      "inverter_temperature": "inverter_temp__432",
+      "dc_power": "dc_power__422",
+      "ac_voltage": "ac_voltage__426",
+      "module_temperature_2": "module_temp_2__430",
+      "module_temperature_3": "module_temp_3__431",
+      "inverter_status": null
+    },
+    "unavailable": [
+      "inverter_status"
+    ],
+    "preprocessing": {
+      "duplicate_timestamps_removed": 0,
+      "invalid_readings": {
+        "power_generation": 0,
+        "irradiance": 3461,
+        "ambient_temperature": 0,
+        "module_temperature": 0,
+        "module_temperature_2": 0,
+        "module_temperature_3": 0,
+        "inverter_temperature": 0,
+        "dc_voltage": 0,
+        "dc_current": 0,
+        "dc_power": 0,
+        "ac_voltage": 0
+      },
+      "power_unit": "converted_W_to_kW",
+      "resampled_to": null
+    },
+    "missing": [
+      {
+        "column": "power_generation",
+        "missing_rows": 70,
+        "missing_percent": 0.2
+      },
+      {
+        "column": "irradiance",
+        "missing_rows": 3529,
+        "missing_percent": 10.19
+      },
+      {
+        "column": "ambient_temperature",
+        "missing_rows": 70,
+        "missing_percent": 0.2
+      },
+      {
+        "column": "module_temperature",
+        "missing_rows": 70,
+        "missing_percent": 0.2
+      },
+      {
+        "column": "dc_voltage",
+        "missing_rows": 70,
+        "missing_percent": 0.2
+      },
+      {
+        "column": "dc_current",
+        "missing_rows": 70,
+        "missing_percent": 0.2
+      },
+      {
+        "column": "inverter_temperature",
+        "missing_rows": 70,
+        "missing_percent": 0.2
+      },
+      {
+        "column": "dc_power",
+        "missing_rows": 70,
+        "missing_percent": 0.2
+      },
+      {
+        "column": "ac_voltage",
+        "missing_rows": 70,
+        "missing_percent": 0.2
+      },
+      {
+        "column": "module_temperature_2",
+        "missing_rows": 70,
+        "missing_percent": 0.2
+      },
+      {
+        "column": "module_temperature_3",
+        "missing_rows": 70,
+        "missing_percent": 0.2
+      },
+      {
+        "column": "is_night",
+        "missing_rows": 0,
+        "missing_percent": 0.0
+      },
+      {
+        "column": "hour",
+        "missing_rows": 0,
+        "missing_percent": 0.0
+      },
+      {
+        "column": "day_of_week",
+        "missing_rows": 0,
+        "missing_percent": 0.0
+      },
+      {
+        "column": "month",
+        "missing_rows": 0,
+        "missing_percent": 0.0
+      }
+    ]
+  },
+  "forecast": {
+    "selected_model": "random_forest",
+    "validation": {
+      "mae": 0.02619874735254462,
+      "rmse": 0.06693148833345057,
+      "r2": 0.9596185493346197,
+      "wape_percent": 12.476272814695804,
+      "daytime_mape_percent": 21.591131638684004
+    },
+    "test": {
+      "mae": 0.020474709246510667,
+      "rmse": 0.057274491086525096,
+      "r2": 0.9701158787009744,
+      "wape_percent": 10.263656580475908,
+      "daytime_mape_percent": 19.393729274437828
+    },
+    "all_models": {
+      "persistence": {
+        "validation": {
+          "mae": 0.02992177625002297,
+          "rmse": 0.07208832761857661,
+          "r2": 0.9531563364982493,
+          "wape_percent": 14.249240185879088,
+          "daytime_mape_percent": 25.418944439644793
+        },
+        "test": {
+          "mae": 0.0262154063105622,
+          "rmse": 0.06504290951722727,
+          "r2": 0.9614594478173363,
+          "wape_percent": 13.141379652807819,
+          "daytime_mape_percent": 24.633960026601727
+        }
+      },
+      "random_forest": {
+        "validation": {
+          "mae": 0.02619874735254462,
+          "rmse": 0.06693148833345057,
+          "r2": 0.9596185493346197,
+          "wape_percent": 12.476272814695804,
+          "daytime_mape_percent": 21.591131638684004
+        },
+        "test": {
+          "mae": 0.020474709246510667,
+          "rmse": 0.057274491086525096,
+          "r2": 0.9701158787009744,
+          "wape_percent": 10.263656580475908,
+          "daytime_mape_percent": 19.393729274437828
+        }
+      },
+      "xgboost": {
+        "validation": {
+          "mae": 0.02683874016642074,
+          "rmse": 0.06679081985242799,
+          "r2": 0.9597881086342241,
+          "wape_percent": 12.781047880385646,
+          "daytime_mape_percent": 22.232908578160135
+        },
+        "test": {
+          "mae": 0.020601309376056302,
+          "rmse": 0.056555901314613084,
+          "r2": 0.970861051986377,
+          "wape_percent": 10.327119276676179,
+          "daytime_mape_percent": 19.426765805963324
+        }
+      }
+    }
+  },
+  "threshold": {
+    "sigma_kw": 0.04629709220353738,
+    "min_abs_kw": 0.05,
+    "factors": {
+      "moderate": 2.0,
+      "high": 3.0,
+      "critical": 4.5
+    },
+    "validation_points": 1986
+  },
+  "anomalies_on_real_test": {
+    "label": "No fault labels are available in this PVDAQ extract. Counts below are detections, not confirmed faults.",
+    "counts": {
+      "total": 187,
+      "moderate": 77,
+      "high": 56,
+      "critical": 54,
+      "above_forecast": 51
+    },
+    "suspected_cause_counts": {
+      "Possible weather-related reduction": 98,
+      "Unknown anomaly": 64,
+      "Possible inverter issue": 24,
+      "Possible shading, mismatch, or connection issue": 1
+    }
+  },
+  "simulated_fault_detection": {
+    "status": "simulated",
+    "note": "Faults were written onto a copy of the test set. They are not events from the plant. Precision ignores intervals the model already flagged on the untouched test set.",
+    "injected_windows": {
+      "shading_or_connection": 4,
+      "weather_drop": 4,
+      "inverter_ac_drop": 4
+    },
+    "precision": 1.0,
+    "recall": 0.9166666666666666,
+    "f1": 0.9565217391304348,
+    "new_flags_outside_injection": 0,
+    "tp": 11,
+    "fn": 1
+  },
+  "splits": {
+    "train_end": "2013-09-11 16:00:00",
+    "validation_end": "2013-11-04 15:30:00",
+    "test_start": "2013-11-04 15:45:00",
+    "test_end": "2013-12-31 23:45:00"
+  }
+}
